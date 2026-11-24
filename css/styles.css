@@ -1,0 +1,270 @@
+/* =====================================================
+   Hoja de estilos principal
+   Estilo inspirado en tvmaze.com: tema claro, cabecera en dos franjas
+   (gris oscuro y verde azulado) y títulos en Open Sans ligera.
+===================================================== */
+
+/* ---- Variables ---- */
+:root {
+    --primary:      #3c948b;   /* verde azulado de TVmaze */
+    --primary-dark: #2f766f;
+    --primary-soft: #e3f1ef;
+    --header-bg:    #3f3f3f;
+    --bg:           #fefefe;
+    --bg-soft:      #f3f3f1;
+    --bg-card:      #ffffff;
+    --text:         #0a0a0a;
+    --text-muted:   #6a6a6a;
+    --border:       #dcdcdc;
+    --success:      #3c948b;
+    --warning:      #e8a33d;
+    --danger:       #c9302c;
+    --topbar-h:     64px;
+    --navbar-h:     44px;
+    --container:    1200px;
+    --radius:       4px;
+    --radius-sm:    3px;
+    --shadow:       0 1px 4px rgba(0, 0, 0, 0.18);
+    --transition:   0.2s ease;
+    --font-body:    "Helvetica Neue", Helvetica, Roboto, Arial, sans-serif;
+    --font-title:   "Open Sans", sans-serif;
+}
+
+/* =====================================================
+   BASE
+===================================================== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: var(--font-body);
+    font-size: 15px;
+    background-color: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.5;
+}
+
+h1, h2, h3 { font-family: var(--font-title); font-weight: 300; }
+
+/* Los elementos con el atributo hidden no se muestran nunca, aunque otra regla
+   les asigne un display (por ejemplo, display: flex en .navbar). */
+[hidden] { display: none !important; }
+
+a  { color: var(--primary); text-decoration: none; }
+a:hover { color: var(--primary-dark); }
+ul { list-style: none; }
+button { cursor: pointer; font-family: inherit; }
+input, select, textarea { font-family: inherit; }
+
+/* =====================================================
+   MENÚ
+   Dos franjas: arriba la marca y el usuario (gris oscuro); abajo los
+   enlaces de navegación (verde azulado).
+===================================================== */
+header { position: sticky; top: 0; z-index: 100; box-shadow: var(--shadow); }
+
+.navbar {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: var(--header-bg);
+}
+
+/* El contenido del menú se alinea con el del resto de la página */
+.navbar-brand,
+.navbar-links {
+    padding-inline: max(20px, calc((100% - var(--container)) / 2));
+}
+
+.navbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: var(--topbar-h);
+    font-family: var(--font-title);
+    font-size: 1.7rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--primary);
+}
+.navbar-brand i { font-size: 1.6rem; }
+
+.navbar-links {
+    display: flex;
+    align-items: stretch;
+    height: var(--navbar-h);
+    background: var(--primary);
+}
+
+.navbar-links li > a {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 100%;
+    padding: 0 16px;
+    color: #fff;
+    font-size: 0.95rem;
+    transition: background var(--transition);
+}
+.navbar-links li > a:hover { background: rgba(0, 0, 0, 0.12); color: #fff; }
+.navbar-links li > a.active { background: var(--primary-dark); }
+
+/* Contador de "Mis series" */
+.counter {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
+    border-radius: 50px;
+    background: #fff;
+    color: var(--primary-dark);
+    font-size: 0.75rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+/* Menú desplegable del usuario: arriba a la derecha, en la franja oscura */
+.dropdown {
+    position: absolute;
+    top: 0;
+    right: max(20px, calc((100% - var(--container)) / 2));
+    height: var(--topbar-h);
+}
+.navbar-links li.dropdown > .dropbtn {
+    font-family: var(--font-title);
+    font-size: 1.15rem;
+    font-weight: 300;
+    background: transparent;
+}
+.navbar-links li.dropdown > .dropbtn:hover { color: var(--primary); background: transparent; }
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 100%;
+    min-width: 170px;
+    overflow: hidden;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    z-index: 200;
+}
+.dropdown-content.open { display: block; }
+
+.dropdown-content a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    color: var(--text);
+    font-size: 0.9rem;
+    transition: background var(--transition);
+}
+.dropdown-content a:hover { background: var(--bg-soft); color: var(--text); }
+
+/* =====================================================
+   CONTENIDO PRINCIPAL
+===================================================== */
+.main-content {
+    max-width: calc(var(--container) + 40px);
+    margin: 0 auto;
+    padding: 24px 20px 48px;
+}
+
+/* =====================================================
+   LOADER / SPINNER
+===================================================== */
+.loader-overlay {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding: 60px 20px;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+.spinner {
+    width: 48px;
+    height: 48px;
+    border: 5px solid var(--primary-soft);
+    border-top-color: var(--primary);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* =====================================================
+   A PARTIR DE AQUÍ, COMPLETAD LOS ESTILOS
+   Las clases que se indican son las que usa el HTML facilitado.
+   Podéis añadir las que necesitéis. Usad las variables de :root para
+   mantener los colores y las tipografías de la aplicación.
+===================================================== */
+
+/* =====================================================
+   BOTONES Y FORMULARIOS
+   .btn-primary, .btn-secondary, .btn-danger, input, select
+===================================================== */
+
+
+/* =====================================================
+   PÁGINAS DE AUTENTICACIÓN (login / registro)
+   .auth-page, .auth-container, .auth-container--wide, .auth-header,
+   .auth-logo, .auth-subtitle, .auth-form, .form-group, .field-error,
+   .auth-buttons
+===================================================== */
+
+
+/* =====================================================
+   ÍNDICE DE SERIES: DISPOSICIÓN
+   .series-page, .page-title
+   (sugerencia: como en TVmaze, series a la izquierda y filtros en una
+   columna lateral a la derecha)
+===================================================== */
+
+
+/* =====================================================
+   ÍNDICE DE SERIES: FILTROS Y ORDENACIÓN
+   .filter-section, .section-title, .filter-controls, .filter-item,
+   .filter-item--search,
+   .btn-clear-filters, .result-count, .sort-bar, .sort-bar-label
+===================================================== */
+
+
+/* =====================================================
+   ÍNDICE DE SERIES: TARJETAS Y PAGINACIÓN
+   .shows-grid, .load-more-wrap, .btn-load-more
+   (y las clases que uséis para las tarjetas que genera series.js)
+===================================================== */
+
+
+/* =====================================================
+   MIS SERIES
+   .page-header, .update-status, .following-list,
+   .empty-message
+   (y las clases de los elementos que genera misseries.js)
+===================================================== */
+
+
+/* =====================================================
+   DETALLE
+   .back-bar, .btn-back, .detail-container, .detail-image,
+   .detail-info, .detail-meta, .detail-genres, .detail-summary,
+   .episodes-section, .progress-bar, .progress-info, .progress-actions,
+   .countdown, .episodes-container
+   (y las clases que uséis para las temporadas, los episodios, los
+   episodios bloqueados por el modo anti-spoiler y el botón
+   "Visto hasta aquí")
+===================================================== */
+
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */

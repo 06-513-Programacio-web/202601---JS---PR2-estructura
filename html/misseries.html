@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TVTrack — Mis series</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&display=swap">
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+
+    <!-- ======================== MENÚ ========================
+         Oculto (hidden) hasta que menu.js compruebe que hay una sesión iniciada. -->
+    <header>
+        <nav class="navbar" id="mainMenu" hidden>
+            <div class="navbar-brand">
+                <i class="fa-solid fa-tv"></i>
+                <span>TVTrack</span>
+            </div>
+            <ul class="navbar-links">
+                <li>
+                    <a href="series.html">
+                        <i class="fa-solid fa-list"></i> Series
+                    </a>
+                </li>
+                <li>
+                    <a href="misseries.html" class="active">
+                        <i class="fa-solid fa-bookmark"></i> Mis series
+                        <span class="counter" id="followingCount">0</span>
+                    </a>
+                </li>
+                <!-- Desplegable del usuario -->
+                <li class="dropdown">
+                    <a href="#" class="dropbtn" id="userMenuButton">
+                        <i class="fa-solid fa-circle-user"></i>
+                        <span id="userName">Usuario</span>
+                        <i class="fa-solid fa-chevron-down" style="font-size:0.7em;"></i>
+                    </a>
+                    <div class="dropdown-content" id="userMenu">
+                        <a href="#" id="logoutButton" class="logout-link">
+                            <i class="fa-solid fa-right-from-bracket"></i> Cerrar sesión
+                        </a>
+                    </div>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <section class="page-header">
+            <h1><i class="fa-solid fa-bookmark"></i> Mis series</h1>
+
+            <!-- Mensaje mientras se actualizan los episodios caducados
+                 (por ejemplo, "Actualizando episodios: 1 de 3...") -->
+            <p id="updateStatus" class="update-status" hidden></p>
+        </section>
+
+        <!-- Mensaje si el usuario no sigue ninguna serie -->
+        <p id="emptyMessage" class="empty-message" hidden>
+            Todavía no sigues ninguna serie. Puedes empezar desde el
+            <a href="series.html">índice de series</a>.
+        </p>
+
+        <!-- ======================== SERIES SEGUIDAS ========================
+             Se generan con misseries.js, en el orden de sortByNextAiring.
+             Cada serie muestra imagen, título, próximo episodio pendiente,
+             cuenta atrás (formatRelative) y el botón dejar de seguir. -->
+        <section id="followingContainer" class="following-list">
+        </section>
+    </main>
+
+    <script src="../js/config.js"></script>
+    <script src="../js/utils.js"></script>
+    <script src="../js/clases.js"></script>
+    <script src="../js/api.js"></script>
+    <script src="../js/menu.js"></script>
+    <script src="../js/misseries.js"></script>
+</body>
+</html>

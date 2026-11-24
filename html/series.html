@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TVTrack — Series</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&display=swap">
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+
+    <!-- ======================== MENÚ ========================
+         Oculto (hidden) hasta que menu.js compruebe que hay una sesión iniciada. -->
+    <header>
+        <nav class="navbar" id="mainMenu" hidden>
+            <div class="navbar-brand">
+                <i class="fa-solid fa-tv"></i>
+                <span>TVTrack</span>
+            </div>
+            <ul class="navbar-links">
+                <li>
+                    <a href="series.html" class="active">
+                        <i class="fa-solid fa-list"></i> Series
+                    </a>
+                </li>
+                <li>
+                    <a href="misseries.html">
+                        <i class="fa-solid fa-bookmark"></i> Mis series
+                        <span class="counter" id="followingCount">0</span>
+                    </a>
+                </li>
+                <!-- Desplegable del usuario -->
+                <li class="dropdown">
+                    <a href="#" class="dropbtn" id="userMenuButton">
+                        <i class="fa-solid fa-circle-user"></i>
+                        <span id="userName">Usuario</span>
+                        <i class="fa-solid fa-chevron-down" style="font-size:0.7em;"></i>
+                    </a>
+                    <div class="dropdown-content" id="userMenu">
+                        <a href="#" id="logoutButton" class="logout-link">
+                            <i class="fa-solid fa-right-from-bracket"></i> Cerrar sesión
+                        </a>
+                    </div>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="main-content series-page">
+
+        <h1 class="page-title">Series</h1>
+
+        <!-- ======================== FILTROS ========================
+             Las opciones de los tres desplegables se generan con series.js
+             a partir del catálogo, y solo incluyen las que dan resultados. -->
+        <section class="filter-section">
+            <h2 class="section-title"><i class="fa-solid fa-filter"></i> Filtros</h2>
+
+            <div class="filter-controls">
+                <!-- Búsqueda por título: se aplica mientras se escribe -->
+                <div class="filter-item filter-item--search">
+                    <label for="searchFilter"><i class="fa-solid fa-magnifying-glass"></i> Título</label>
+                    <input type="search" id="searchFilter" placeholder="Buscar por título..." autocomplete="off">
+                </div>
+
+                <div class="filter-item">
+                    <label for="genreFilter"><i class="fa-solid fa-masks-theater"></i> Género</label>
+                    <select id="genreFilter">
+                        <option value="">Todos</option>
+                    </select>
+                </div>
+
+                <div class="filter-item">
+                    <label for="statusFilter"><i class="fa-solid fa-signal"></i> Estado</label>
+                    <select id="statusFilter">
+                        <option value="">Todos</option>
+                    </select>
+                </div>
+
+                <div class="filter-item">
+                    <label for="platformFilter"><i class="fa-solid fa-satellite-dish"></i> Cadena o plataforma</label>
+                    <select id="platformFilter">
+                        <option value="">Todas</option>
+                    </select>
+                </div>
+
+                <button id="clearFiltersBtn" class="btn-clear-filters">
+                    <i class="fa-solid fa-xmark"></i> Limpiar filtros
+                </button>
+            </div>
+
+            <!-- Número de series que cumplen los filtros -->
+            <p id="resultCount" class="result-count"></p>
+        </section>
+
+        <!-- ======================== ORDENACIÓN ======================== -->
+        <div class="sort-bar">
+            <label for="sortSelect" class="sort-bar-label">
+                <i class="fa-solid fa-arrow-up-wide-short"></i> Ordenar por
+            </label>
+            <select id="sortSelect">
+                <option value="nameAsc">Nombre (A → Z)</option>
+                <option value="nameDesc">Nombre (Z → A)</option>
+                <option value="ratingDesc">Valoración (mayor a menor)</option>
+                <option value="ratingAsc">Valoración (menor a mayor)</option>
+                <option value="premieredDesc">Estreno (más reciente primero)</option>
+                <option value="premieredAsc">Estreno (más antiguo primero)</option>
+            </select>
+        </div>
+
+        <!-- ======================== CARGANDO ======================== -->
+        <div id="loader" class="loader-overlay" hidden>
+            <div class="spinner"></div>
+            <p id="loadingMessage">Cargando series...</p>
+        </div>
+
+        <!-- ======================== SERIES ========================
+             Las tarjetas se generan con series.js. Cada tarjeta muestra
+             póster, título, géneros, valoración, estado y el botón
+             seguir / dejar de seguir. -->
+        <section id="showsContainer" class="shows-grid">
+        </section>
+
+        <!-- Botón "Cargar más" -->
+        <div class="load-more-wrap">
+            <button id="loadMoreBtn" class="btn-load-more">
+                <i class="fa-solid fa-chevron-down"></i> Cargar más
+            </button>
+        </div>
+    </main>
+
+    <script src="../js/config.js"></script>
+    <script src="../js/utils.js"></script>
+    <script src="../js/clases.js"></script>
+    <script src="../js/api.js"></script>
+    <script src="../js/menu.js"></script>
+    <script src="../js/series.js"></script>
+</body>
+</html>

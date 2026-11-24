@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TVTrack — Detalle</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&display=swap">
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+
+    <!-- ======================== MENÚ ========================
+         Oculto (hidden) hasta que menu.js compruebe que hay una sesión iniciada. -->
+    <header>
+        <nav class="navbar" id="mainMenu" hidden>
+            <div class="navbar-brand">
+                <i class="fa-solid fa-tv"></i>
+                <span>TVTrack</span>
+            </div>
+            <ul class="navbar-links">
+                <li>
+                    <a href="series.html">
+                        <i class="fa-solid fa-list"></i> Series
+                    </a>
+                </li>
+                <li>
+                    <a href="misseries.html">
+                        <i class="fa-solid fa-bookmark"></i> Mis series
+                        <span class="counter" id="followingCount">0</span>
+                    </a>
+                </li>
+                <!-- Desplegable del usuario -->
+                <li class="dropdown">
+                    <a href="#" class="dropbtn" id="userMenuButton">
+                        <i class="fa-solid fa-circle-user"></i>
+                        <span id="userName">Usuario</span>
+                        <i class="fa-solid fa-chevron-down" style="font-size:0.7em;"></i>
+                    </a>
+                    <div class="dropdown-content" id="userMenu">
+                        <a href="#" id="logoutButton" class="logout-link">
+                            <i class="fa-solid fa-right-from-bracket"></i> Cerrar sesión
+                        </a>
+                    </div>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="main-content detail-page">
+
+        <!-- Botón volver: siempre al índice, manteniendo filtros y ordenación -->
+        <div class="back-bar">
+            <button id="backButton" class="btn-back">
+                <i class="fa-solid fa-arrow-left"></i> Volver
+            </button>
+        </div>
+
+        <!-- Indicador de carga mientras se piden los episodios -->
+        <div id="loader" class="loader-overlay" hidden>
+            <div class="spinner"></div>
+            <p>Cargando detalle...</p>
+        </div>
+
+        <!-- ======================== INFORMACIÓN DE LA SERIE ========================
+             detalle.js rellena estos elementos con los datos de la serie
+             indicada en la URL (detalle.html?id=82). -->
+        <article id="detailContainer" class="detail-container">
+            <img id="detailImage" class="detail-image" src="" alt="">
+
+            <div class="detail-info">
+                <h1 id="detailTitle"></h1>
+
+                <ul class="detail-meta">
+                    <li><strong>Valoración:</strong> <span id="detailRating"></span></li>
+                    <li><strong>Estado:</strong> <span id="detailStatus"></span></li>
+                    <li><strong>Cadena o plataforma:</strong> <span id="detailPlatform"></span></li>
+                    <li><strong>Estreno:</strong> <span id="detailPremiered"></span></li>
+                </ul>
+
+                <!-- Un elemento por género, generado con detalle.js -->
+                <div id="detailGenres" class="detail-genres"></div>
+
+                <!-- Sinopsis en texto plano (usad textContent, nunca innerHTML) -->
+                <p id="detailSummary" class="detail-summary"></p>
+
+                <button id="followButton" class="btn-primary">
+                    <i class="fa-solid fa-bookmark"></i> Seguir
+                </button>
+            </div>
+        </article>
+
+        <!-- ======================== EPISODIOS Y PROGRESO ======================== -->
+        <section class="episodes-section">
+            <h2><i class="fa-solid fa-list-ol"></i> Episodios</h2>
+
+            <!-- Controles del progreso: solo se muestran si el usuario sigue la serie -->
+            <div id="progressBar" class="progress-bar" hidden>
+                <!-- Por ejemplo: "Último visto: T2E4 · Siguiente: T2E5" -->
+                <p id="progressInfo" class="progress-info"></p>
+                <!-- Cuenta atrás del siguiente episodio si todavía no se ha emitido
+                     (por ejemplo, "T12E5: En 4 días · se emite el 02/10/2026").
+                     Mientras no se emita, no se puede marcar como visto. -->
+                <p id="nextEpisodeCountdown" class="countdown" hidden></p>
+                <div class="progress-actions">
+                    <button id="markWatchedBtn" class="btn-primary">
+                        <i class="fa-solid fa-check"></i> Marcar siguiente como visto
+                    </button>
+                    <button id="resetProgressBtn" class="btn-danger">
+                        <i class="fa-solid fa-rotate-left"></i> Reiniciar progreso
+                    </button>
+                </div>
+            </div>
+
+            <!-- Episodios agrupados por temporada, generados con detalle.js.
+                 Los episodios no vistos se muestran bloqueados (modo anti-spoiler):
+                 solo temporada, número y fecha. -->
+            <div id="episodesContainer" class="episodes-container">
+            </div>
+        </section>
+    </main>
+
+    <script src="../js/config.js"></script>
+    <script src="../js/utils.js"></script>
+    <script src="../js/clases.js"></script>
+    <script src="../js/api.js"></script>
+    <script src="../js/menu.js"></script>
+    <script src="../js/detalle.js"></script>
+</body>
+</html>
